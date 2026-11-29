@@ -466,11 +466,11 @@ class BruFile
         {
             byte value = bitmap[index];
             byte color = colors[index];
-            (Color foreColor, Color backColor) = GetColors(color);
+            (Rgba64 foreColor, Rgba64 backColor) = GetColors(color);
 
             for (int i = 0, n = 7; n >= 0; i++, n--)
             {
-                Color pixel = (value & (1 << n)) > 0 ? foreColor : backColor;
+                Rgba64 pixel = (value & (1 << n)) > 0 ? foreColor : backColor;
                 image[posX + i, posY] = pixel;
             }
             posY++;
@@ -522,34 +522,34 @@ class BruFile
         }
         #endregion
         #region GetColors
-        static (Color foreColor, Color backColor) GetColors(byte color)
+        static (Rgba64 foreColor, Rgba64 backColor) GetColors(byte color)
         {
-            Color foreColor = GetColor((byte)(color & 0x0F));
-            Color backColor = GetColor((byte)((color >> 4) & 0x0F));
+            Rgba64 foreColor = GetColor((byte)(color & 0x0F));
+            Rgba64 backColor = GetColor((byte)((color >> 4) & 0x0F));
             return (foreColor, backColor);
         }
         #endregion
         #region GetColor
-        static Color GetColor(byte color)
+        static Rgba64 GetColor(byte color)
         {
             return color switch
             {
-                0 => Color.FromRgb(0x00, 0x00, 0x00),
-                1 => Color.FromRgb(0x00, 0x00, 0xC0),
-                2 => Color.FromRgb(0x00, 0xC0, 0x00),
-                3 => Color.FromRgb(0x00, 0xC0, 0xC0),
-                4 => Color.FromRgb(0xC0, 0x00, 0x00),
-                5 => Color.FromRgb(0xC0, 0x00, 0xC0),
-                6 => Color.FromRgb(0xC0, 0xC0, 0x00),
-                7 => Color.FromRgb(0xC0, 0xC0, 0xC0),
-                8 => Color.FromRgb(0x00, 0x00, 0x00),
-                9 => Color.FromRgb(0x00, 0x00, 0xFF),
-                10 => Color.FromRgb(0x00, 0xFF, 0x00),
-                11 => Color.FromRgb(0x00, 0xFF, 0xFF),
-                12 => Color.FromRgb(0xFF, 0x00, 0x00),
-                13 => Color.FromRgb(0xFF, 0x00, 0xFF),
-                14 => Color.FromRgb(0xFF, 0xFF, 0x00),
-                15 => Color.FromRgb(0xFF, 0xFF, 0xFF),
+                0 => new Rgba64(0x00, 0x00, 0x00, 0xFF),
+                1 => new Rgba64(0x00, 0x00, 0xC0, 0xFF),
+                2 => new Rgba64(0x00, 0xC0, 0x00, 0xFF),
+                3 => new Rgba64(0x00, 0xC0, 0xC0, 0xFF),
+                4 => new Rgba64(0xC0, 0x00, 0x00, 0xFF),
+                5 => new Rgba64(0xC0, 0x00, 0xC0, 0xFF),
+                6 => new Rgba64(0xC0, 0xC0, 0x00, 0xFF),
+                7 => new Rgba64(0xC0, 0xC0, 0xC0, 0xFF),
+                8 => new Rgba64(0x00, 0x00, 0x00, 0xFF),
+                9 => new Rgba64(0x00, 0x00, 0xFF, 0xFF),
+                10 => new Rgba64(0x00, 0xFF, 0x00, 0xFF),
+                11 => new Rgba64(0x00, 0xFF, 0xFF, 0xFF),
+                12 => new Rgba64(0xFF, 0x00, 0x00, 0xFF),
+                13 => new Rgba64(0xFF, 0x00, 0xFF, 0xFF),
+                14 => new Rgba64(0xFF, 0xFF, 0x00, 0xFF),
+                15 => new Rgba64(0xFF, 0xFF, 0xFF, 0xFF),
                 _ => throw new IndexOutOfRangeException(),
             };
         }

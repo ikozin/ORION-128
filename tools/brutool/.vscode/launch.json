@@ -103,7 +103,7 @@
             "projectPath": "${workspaceFolder}\\brutool.csproj",
             "launchConfigurationId": "TargetFramework=;brutool",
             "windows": {
-                "args": ["bru", "extract", "data\\STARW_BS.BRU", "-o", "data\\STARW_BS.BAS", "-t", "basic"],
+                "args": ["bru", "extract", "data\\STARW_BS.BRU", "-o", "data\\STARW_BS.BAS", "-t", "Basic"],
                 "cwd": "${workspaceFolder}",
                 "stopAtEntry": false,
                 "console": "internalConsole"
@@ -116,7 +116,7 @@
             "projectPath": "${workspaceFolder}\\brutool.csproj",
             "launchConfigurationId": "TargetFramework=;brutool",
             "windows": {
-                "args": ["bru", "extract", "data\\PGM2'PC.BRU", "-o", "data\\pgm2.bmp", "-t", "picture"],
+                "args": ["bru", "extract", "data\\PGM2'PC.BRU", "-o", "data\\pgm2.bmp", "-t", "Picture"],
                 "cwd": "${workspaceFolder}",
                 "stopAtEntry": false,
                 "console": "internalConsole"
@@ -129,7 +129,7 @@
             "projectPath": "${workspaceFolder}\\brutool.csproj",
             "launchConfigurationId": "TargetFramework=;brutool",
             "windows": {
-                "args": ["bru", "extract", "data\\PGM2'TX.BRU", "-o", "data\\pgm2.txt", "-t", "text", "-e", "cp866"],
+                "args": ["bru", "extract", "data\\PGM2'TX.BRU", "-o", "data\\pgm2.txt", "-t", "Text", "-e", "cp866"],
                 "cwd": "${workspaceFolder}",
                 "stopAtEntry": false,
                 "console": "internalConsole"
